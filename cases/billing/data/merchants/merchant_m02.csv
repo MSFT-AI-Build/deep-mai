@@ -1,0 +1,5 @@
+merchant_id,transaction_id,transaction_date,amount,currency,status
+M02,B-001,2026-01-15,10000,KRW,PAID
+M02,B-002,2026-01-15,10000,KRW,PAID
+M02,B-003,2026-01-15,10000,KRW,PENDING
+M02,B-005,2026-01-15,10000,KRW,PAID
