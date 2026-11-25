@@ -132,3 +132,7 @@ Thumbs.db
 
 # Project
 reference/
+benchmark/output/*
+benchmark_gateway/output/*
+benchmark/report/*
+benchmark_gateway/report/*

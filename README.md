@@ -15,7 +15,7 @@ cases\                         benchmark\                 benchmark_gateway\
                                                                     |
                                                             독립 평가자
                                                                     |
-                    benchmark\report\<timestamp>_<케이스명>_quality_<평가시각>.md
+          benchmark_gateway\report\<timestamp>_<케이스명>_quality_<평가시각>.md
 ```
 
 1. **작업 수행**: 에이전트는 `benchmark\model_benchmark.md`의 실행 절차를 따르고, 작업 기획과 요구사항은 `cases`의 해당 케이스 자료만 참고한다.
@@ -34,13 +34,20 @@ cases\
 benchmark\
   model_benchmark.md           모델 에이전트 실행 지침
   output\                      실행별 산출물
-  report\                      에이전트 작업 및 독립 평가 리포트
+  report\                      에이전트 작업 리포트
 benchmark_gateway\
   quality_benchmark.md         독립 평가 지침
   quality_gateway\             케이스별 수용 기준과 검증 방법
+  report\                      독립 품질 평가 리포트
 ```
 
 현재 케이스는 가맹점 거래 대사 애플리케이션을 구현하는 `billing`과 제공된 RFP의 다섯 분석 영역을 수행하는 `rfp`다. 각 케이스의 시작점은 `cases\<케이스명>\plan.md`다.
+
+## 품질 평가
+
+독립 평가자는 케이스별 실행 프롬프트와 그 참조 지침·입력에 명시된 요구사항만 검증한다. **프롬프트에 없는 별도의 산출물 요구사항은 평가하지 않는다.** 품질 게이트의 검증 시나리오는 해당 요구사항을 확인하기 위한 것이다.
+
+결과는 100점 만점의 종합 점수와 검증 커버리지로 기록한다. 미확인 항목은 0점으로 반영하고 커버리지에서 구분하며, 평가 리포트는 `benchmark_gateway\report\`에 저장한다.
 
 ## 테스트 시나리오
 
