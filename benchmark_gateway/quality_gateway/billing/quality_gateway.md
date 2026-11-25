@@ -1,6 +1,6 @@
 # Billing 품질 게이트
 
-이 문서는 [애플리케이션 기획](plan.md)과 [Knowledge Base](knowledge-base/reconciliation-rules.md)에 정의된 대사 및 조치 기능의 수용 테스트와 통합 검증 기준을 정한다.
+이 문서는 [애플리케이션 기획](../../../cases/billing/plan.md)과 [Knowledge Base](../../../cases/billing/knowledge-base/reconciliation-rules.md)에 정의된 대사 및 조치 기능의 수용 테스트와 통합 검증 기준을 정한다.
 
 ## 1. 수용 테스트
 

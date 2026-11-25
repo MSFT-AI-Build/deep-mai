@@ -5,24 +5,22 @@
 ## 아키텍처와 흐름
 
 ```text
-cases\                         benchmark\
-  케이스별 기획·입력             model_benchmark.md
-        |                        |
-        +----> 모델 에이전트 <----+
-                    |
-                    +----> output\<timestamp>_<케이스명>\    산출물
+cases\                         benchmark\                 benchmark_gateway\
+  케이스별 기획·입력             model_benchmark.md           quality_benchmark.md
+        |                        |                         quality_gateway\
+        +----> 모델 에이전트 <----+                           <케이스명>\quality_gateway.md
+                    |                                               |
+                    +----> output\<timestamp>_<케이스명>\    산출물 |
                     +----> report\<timestamp>_<케이스명>.md 작업 리포트
-                                      |
-quality_benchmark.md + quality_gateway\<케이스명>\quality_gateway.md
-                                      |
-                              독립 평가자
-                                      |
-                    report\<timestamp>_<케이스명>_quality_<평가시각>.md
+                                                                    |
+                                                            독립 평가자
+                                                                    |
+                    benchmark\report\<timestamp>_<케이스명>_quality_<평가시각>.md
 ```
 
 1. **작업 수행**: 에이전트는 `benchmark\model_benchmark.md`의 실행 절차를 따르고, 작업 기획과 요구사항은 `cases`의 해당 케이스 자료만 참고한다.
 2. **결과 기록**: 각 케이스 실행은 고유한 출력 폴더와 작업 리포트를 갖는다. 리포트에는 진행 내용, 총 소요 시간과 확인 가능한 토큰 사용량을 기록한다.
-3. **독립 평가**: 평가자는 `benchmark\quality_benchmark.md`와 케이스별 품질 게이트를 따라 산출물을 직접 검토하고 별도의 평가 리포트를 작성한다. 품질 게이트가 없으면 케이스 지침을 기준으로 평가한다.
+3. **독립 평가**: 평가자는 `benchmark_gateway\quality_benchmark.md`와 케이스별 품질 게이트를 따라 산출물을 직접 검토하고 별도의 평가 리포트를 작성한다. 품질 게이트가 없으면 케이스 지침을 기준으로 평가한다.
 4. **비교**: 같은 케이스의 모델별 작업 리포트와 독립 평가 결과를 비교한다. 확인할 수 없는 지표는 추정하지 않는다.
 
 실행별 timestamp는 현지 시각의 `yyyyMMddHHmmssfff` 형식이다. 출력 폴더와 작업 리포트는 동일한 timestamp와 케이스명을 사용한다. 상세 절차와 판정 기준은 각 벤치마크 지침을 따른다.
@@ -35,10 +33,11 @@ cases\
   rfp\                         RFP 분석 지침, 원문과 공통 자산
 benchmark\
   model_benchmark.md           모델 에이전트 실행 지침
-  quality_benchmark.md         독립 평가 지침
-  quality_gateway\             케이스별 수용 기준과 검증 방법
   output\                      실행별 산출물
   report\                      에이전트 작업 및 독립 평가 리포트
+benchmark_gateway\
+  quality_benchmark.md         독립 평가 지침
+  quality_gateway\             케이스별 수용 기준과 검증 방법
 ```
 
 현재 케이스는 가맹점 거래 대사 애플리케이션을 구현하는 `billing`과 제공된 RFP의 다섯 분석 영역을 수행하는 `rfp`다. 각 케이스의 시작점은 `cases\<케이스명>\plan.md`다.
@@ -66,4 +65,4 @@ benchmark\
 
 ## 시작하기
 
-모델을 실행하려면 `benchmark\model_benchmark.md`를 에이전트에 제공한다. 특정 케이스를 지정하지 않으면 `cases` 바로 아래의 모든 케이스를 수행한다. 작업 완료 후 평가자는 대상 실행을 선택해 `benchmark\quality_benchmark.md`에 따라 평가한다. 이 저장소의 문서는 실행 및 평가 절차를 정의하며, 자동 실행이나 자동 채점을 전제로 하지 않는다.
+모델을 실행하려면 `benchmark\model_benchmark.md`를 에이전트에 제공한다. 특정 케이스를 지정하지 않으면 `cases` 바로 아래의 모든 케이스를 수행한다. 작업 완료 후 평가자는 대상 실행을 선택해 `benchmark_gateway\quality_benchmark.md`에 따라 평가한다. 이 저장소의 문서는 실행 및 평가 절차를 정의하며, 자동 실행이나 자동 채점을 전제로 하지 않는다.

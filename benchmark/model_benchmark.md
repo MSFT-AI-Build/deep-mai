@@ -6,7 +6,7 @@
 
 이 문서의 모든 경로는 **저장소 루트 기준**이다.
 
-에이전트가 작업을 기획하고 요구사항을 판단할 때는 **`cases` 하위의 해당 케이스 자료만** 참고한다. `benchmark\quality_gateway`를 포함한 그 밖의 자료는 작업 기획이나 구현 요구사항의 출처로 사용하지 않는다. 이 문서는 실행 및 결과 기록 절차에만 적용한다.
+에이전트가 작업을 기획하고 요구사항을 판단할 때는 **`cases` 하위의 해당 케이스 자료만** 참고한다. `benchmark_gateway\quality_gateway`를 포함한 그 밖의 자료는 작업 기획이나 구현 요구사항의 출처로 사용하지 않는다. 이 문서는 실행 및 결과 기록 절차에만 적용한다.
 
 ## 실행 방법
 
@@ -60,4 +60,4 @@ benchmark\output\
 
 ## 결과 검토
 
-에이전트는 `cases`의 요구사항에 맞게 결과물을 확인한다. 작업 완료 후 독립 평가는 [quality_benchmark.md](quality_benchmark.md)를 따른다.
+에이전트는 `cases`의 요구사항에 맞게 결과물을 확인한다. 작업 완료 후 독립 평가는 [quality_benchmark.md](../benchmark_gateway/quality_benchmark.md)를 따른다.
